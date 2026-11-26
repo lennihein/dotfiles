@@ -70,6 +70,21 @@
             policy = "bypass";
           }
           {
+            # PWA install assets: Chrome fetches the manifest and icons during
+            # the installability check and a redirect to the login page breaks
+            # install. /sw.js stays protected (SW script fetches send cookies).
+            # Exact paths only, not all of /static/*.
+            domain = [
+              "punch.sobek.lennihein.com"
+              "punch.bes.lennihein.com"
+            ];
+            resources = [
+              "^/manifest\\.json$"
+              "^/static/(punch_icon\\.svg|icon-192\\.png|icon-512\\.png|icon-maskable-512\\.png|apple-touch-icon\\.png)$"
+            ];
+            policy = "bypass";
+          }
+          {
             domain = "secure.bes.lennihein.com";
             policy = "two_factor";
           }
