@@ -169,11 +169,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795104864,
-        "narHash": "sha256-HR3XZzRXhYAHLjnfHVl0sK22byCWIQNZ2uHK1Vc3aQ4=",
+        "lastModified": 1795786650,
+        "narHash": "sha256-V1GlDYS4dnsAEsrcJepKAa9XRtVdPJNRoIoo8yj8vKk=",
         "owner": "lennihein",
         "repo": "punch",
-        "rev": "b7cbef2f286cb0074484ee1de97748510bd14102",
+        "rev": "141af1112b216dbfa6f910ce9203568872a7a907",
         "type": "github"
       },
       "original": {
