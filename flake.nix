@@ -86,7 +86,7 @@
         sshUser = "lenni";
         user = "root";
         sudo = "doas -u";
-        autoRollback = false;
+        autoRollback = true;
         profiles.system = {
           path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.${name};
         };
@@ -220,7 +220,6 @@
             ./modules/uncommon/filebrowser.nix
             ./modules/uncommon/linx-server.nix
             ./modules/uncommon/authelia.nix
-            ./modules/uncommon/ttyd.nix
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
@@ -246,7 +245,6 @@
             ./hosts/seth/hardware-configuration.nix
             ./modules/uncommon/ssh.nix
             ./modules/uncommon/tailscale-router.nix
-            ./modules/uncommon/ttyd.nix
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
@@ -272,7 +270,6 @@
             ./hosts/sobek/hardware-configuration.nix
             ./modules/uncommon/ssh.nix
             ./modules/uncommon/tailscale-router.nix
-            ./modules/uncommon/ttyd.nix
             punch.nixosModules.default
             ./modules/uncommon/punch.nix
             home-manager.nixosModules.home-manager
@@ -355,8 +352,8 @@
         ];
       };
 
-      # Optional module exports
-      nixosModules = {
+      # Optional Home Manager module exports
+      homeManagerModules = {
         default = { ... }: {
           imports = [
             ./home/common/default.nix

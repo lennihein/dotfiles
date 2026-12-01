@@ -4,7 +4,7 @@
 
   # Boot and ZRAM swap settings
   boot.tmp.cleanOnBoot = true;
-  boot.loader.grub.configurationLimit = 1;
+  boot.loader.grub.configurationLimit = 3;
   zramSwap = {
     enable = true;
     memoryPercent = 100;
@@ -13,7 +13,7 @@
   # Host-specific firewall settings
   networking.firewall = {
     trustedInterfaces = [ "tailscale0" ];
-    allowedTCPPorts = [ 80 443 7681 ];
+    allowedTCPPorts = [ 80 443 ];
   };
   networking.nftables.enable = true;
 

@@ -22,6 +22,7 @@
   systemd.services.headplane = {
     preStart = ''
       if [ ! -f /var/lib/headplane/cookie-secret ]; then
+        umask 077
         mkdir -p /var/lib/headplane
         tr -dc A-Za-z0-9 </dev/urandom | head -c 32 > /var/lib/headplane/cookie-secret
         chmod 600 /var/lib/headplane/cookie-secret

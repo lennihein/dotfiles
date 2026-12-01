@@ -5,7 +5,7 @@
         enable = true;
         settings = {
             X11Forwarding = true;
-            GatewayPorts = "yes";
+            GatewayPorts = "no";
             PasswordAuthentication = false;
             PermitRootLogin = "no";
             KbdInteractiveAuthentication = false;

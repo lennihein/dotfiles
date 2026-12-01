@@ -1,13 +1,16 @@
 { modulesPath, ... }:
 {
   imports = [ (modulesPath + "/profiles/qemu-guest.nix") ];
-  boot.loader.grub = {
-    efiSupport = true;
-    efiInstallAsRemovable = true;
-    device = "nodev";
+  boot.loader = {
+    efi.efiSysMountPoint = "/boot/efi";
+    grub = {
+      efiSupport = true;
+      efiInstallAsRemovable = true;
+      device = "nodev";
+    };
   };
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/0D60-CDE2";
+  fileSystems."/boot/efi" = {
+    device = "/dev/disk/by-uuid/BE78-D90E";
     fsType = "vfat";
   };
   boot.initrd.availableKernelModules = [ "ata_piix" "uhci_hcd" "xen_blkfront" "vmw_pvscsi" ];

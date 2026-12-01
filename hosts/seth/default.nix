@@ -13,14 +13,13 @@
   # Host-specific firewall settings
   networking.firewall = {
     trustedInterfaces = [ "tailscale0" ];
-    allowedTCPPorts = [
-      7681
-      2333
-      25565
-    ];
-    allowedUDPPorts = [
-      19132
-    ];
+    # allowedTCPPorts = [
+    #   2333
+    #   25565
+    # ];
+    # allowedUDPPorts = [
+    #   19132
+    # ];
   };
   networking.nftables.enable = true;
 
@@ -29,27 +28,27 @@
     "d /var/lib/secrets 0700 root root -"
   ];
 
-  # Rathole reverse proxy server
-  services.rathole = {
-    enable = true;
-    role = "server";
-    credentialsFile = "/var/lib/secrets/rathole.toml";
-    settings = {
-      server = {
-        bind_addr = "0.0.0.0:2333";
-        services = {
-          minecraft = {
-            bind_addr = "0.0.0.0:25565";
-            type = "tcp";
-          };
-          minecraft-bedrock = {
-            bind_addr = "0.0.0.0:19132";
-            type = "udp";
-          };
-        };
-      };
-    };
-  };
+  # Rathole reverse proxy server (disabled for now)
+  # services.rathole = {
+  #   enable = true;
+  #   role = "server";
+  #   credentialsFile = "/var/lib/secrets/rathole.toml";
+  #   settings = {
+  #     server = {
+  #       bind_addr = "0.0.0.0:2333";
+  #       services = {
+  #         minecraft = {
+  #           bind_addr = "0.0.0.0:25565";
+  #           type = "tcp";
+  #         };
+  #         minecraft-bedrock = {
+  #           bind_addr = "0.0.0.0:19132";
+  #           type = "udp";
+  #         };
+  #       };
+  #     };
+  #   };
+  # };
 
   system.stateVersion = lib.mkForce "23.11";
 }

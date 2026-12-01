@@ -8,7 +8,7 @@
   services.authelia.instances.main = {
     enable = true;
 
-    # Secrets files generated on startup by our preStart script
+    # Secrets files provisioned manually under /var/lib/authelia-main/
     secrets = {
       jwtSecretFile = "/var/lib/authelia-main/jwt-secret";
       sessionSecretFile = "/var/lib/authelia-main/session-secret";
@@ -90,9 +90,6 @@
           }
           {
             domain = [
-              "terminal.bes.lennihein.com"
-              "terminal-seth.bes.lennihein.com"
-              "terminal-sobek.bes.lennihein.com"
               "headplane.bes.lennihein.com"
             ];
             policy = "one_factor";

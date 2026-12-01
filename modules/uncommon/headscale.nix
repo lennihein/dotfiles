@@ -63,7 +63,7 @@ in
   # Enable Headscale control server
   services.headscale = {
     enable = true;
-    address = "0.0.0.0";
+    address = "127.0.0.1";
     port = 3001;
     user = "lenni";
     settings = {
@@ -77,6 +77,9 @@ in
         urls = [ ];
         paths = [ derpMap ];
         auto_update_enabled = false;
+      };
+      policy = {
+        mode = "database";
       };
     };
   };

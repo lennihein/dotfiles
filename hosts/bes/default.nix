@@ -83,21 +83,6 @@
           reverse_proxy localhost:3003
       }
 
-      terminal.bes.lennihein.com {
-          import forward_auth
-          reverse_proxy localhost:7681
-      }
-
-      terminal-seth.bes.lennihein.com {
-          import forward_auth
-          reverse_proxy seth.lennihein.com:7681
-      }
-
-      terminal-sobek.bes.lennihein.com {
-          import forward_auth
-          reverse_proxy sobek.lennihein.com:7681
-      }
-
       headplane.bes.lennihein.com {
           import forward_auth
           redir / /admin/ 302
@@ -109,20 +94,7 @@
       }
 
       punch.bes.lennihein.com {
-          @api_bypass {
-              # PWA install assets must be fetchable without an Authelia session:
-              # Chrome's installability check fetches the manifest and icons and a
-              # 302 to the login page breaks it. /sw.js stays behind auth (same-origin
-              # SW script fetches send cookies). Only these exact paths, not /static/*.
-              path /api/watch/* /api/agent/* /api/health /manifest.json /static/punch_icon.svg /static/icon-192.png /static/icon-512.png /static/icon-maskable-512.png /static/apple-touch-icon.png
-          }
-          handle @api_bypass {
-              reverse_proxy 100.64.0.7:8000
-          }
-          handle {
-              import forward_auth
-              reverse_proxy 100.64.0.7:8000
-          }
+          redir https://punch.sobek.lennihein.com{uri} 302
       }
 
       www.bes.lennihein.com, bes.lennihein.com {
