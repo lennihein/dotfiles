@@ -20,44 +20,43 @@ let
   # "RegionID", ...), which yaml.v3 silently drops, leaving the DERPMap
   # empty and making headscale exit with "initial DERPMap is empty".
   # Re-render the fetched map as YAML with lowercased keys and numeric
-  # region keys.
-  lowerKeys = v:
-    if lib.isAttrs v then
-      lib.listToAttrs (map (n: {
-        name = lib.toLower n;
-        value = lowerKeys v.${n};
-      }) (lib.attrNames v))
-    else if lib.isList v then
-      map lowerKeys v
-    else
-      v;
+  # region keys. The conversion runs at build time: reading the fetchurl
+  # output during evaluation (builtins.readFile) is import-from-derivation
+  # and breaks `nix flake check --no-build`, which evaluates the NixOS
+  # configurations in pure mode without building anything.
+  renderDerpMap = pkgs.writeText "render-derpmap.py" ''
+    import json
+    import sys
 
-  renderYaml = render 0;
-  render = indent: v:
-    let
-      pad = lib.concatStringsSep "" (lib.genList (_: "  ") indent);
-      key = k: if builtins.match "[0-9]+" k != null then k else builtins.toJSON k;
-      scalar = s: if s == null then "null" else builtins.toJSON s;
-      complex = x: lib.isAttrs x || lib.isList x;
-    in
-    if lib.isAttrs v then
-      lib.concatStringsSep "\n" (lib.mapAttrsToList (k: val:
-        if complex val
-        then "${pad}${key k}:\n${render (indent + 1) val}"
-        else "${pad}${key k}: ${scalar val}"
-      ) v)
-    else if lib.isList v then
-      lib.concatStringsSep "\n" (map (item:
-        if complex item
-        then "${pad}-\n${render (indent + 1) item}"
-        else "${pad}- ${scalar item}"
-      ) v)
-    else
-      scalar v;
+    import yaml
 
-  derpMap = pkgs.writeText "derpmap-default.yaml" (
-    renderYaml (lowerKeys (builtins.fromJSON (builtins.readFile derpMapJson)))
-  );
+
+    def convert(value):
+      if isinstance(value, dict):
+        out = {}
+        for key, val in value.items():
+          key = key.lower()
+          if key.isdigit():
+            key = int(key)
+          out[key] = convert(val)
+        return out
+      if isinstance(value, list):
+        return [convert(item) for item in value]
+      return value
+
+
+    with open(sys.argv[1]) as f:
+      data = json.load(f)
+    sys.stdout.write(yaml.safe_dump(convert(data), sort_keys=False, allow_unicode=True))
+  '';
+
+  derpMap = pkgs.runCommand "derpmap-default.yaml"
+    {
+      nativeBuildInputs = [ (pkgs.python3.withPackages (ps: [ ps.pyyaml ])) ];
+    }
+    ''
+      python3 ${renderDerpMap} ${derpMapJson} > "$out"
+    '';
 in
 {
   # Enable Headscale control server
