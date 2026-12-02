@@ -9,6 +9,15 @@ let
         --add-flags "--no-sandbox"
     '';
   };
+  antigravity-hub-sandboxed = pkgs.symlinkJoin {
+    name = "antigravity-hub";
+    paths = [ pkgsMaster.antigravity-hub ];
+    buildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/antigravity \
+        --add-flags "--no-sandbox"
+    '';
+  };
 in
 {
   home.packages = with pkgs; [
@@ -16,6 +25,7 @@ in
     kitty
     obsidian
     antigravity-ide-sandboxed
+    antigravity-hub-sandboxed
     webex
     unsloth-desktop
   ];
