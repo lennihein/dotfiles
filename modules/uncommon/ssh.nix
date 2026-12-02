@@ -9,6 +9,7 @@
             PasswordAuthentication = false;
             PermitRootLogin = "no";
             KbdInteractiveAuthentication = false;
+            AllowUsers = [ "lenni" ];
         };
     };
 }

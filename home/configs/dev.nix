@@ -5,6 +5,7 @@
     # CLI tools
     gh
     todoist
+    uv
     pkgsMaster.antigravity-cli
   ];
 }
